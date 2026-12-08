@@ -1,0 +1,50 @@
+name: Publish to NuGet
+
+# Runs when a GitHub release is published. The release tag must match <Version>
+# in the project file, for example v1.0.0.
+#
+# Uses NuGet trusted publishing: no long-lived API key. On nuget.org, add a trusted
+# publishing policy for repository coinlore/coinlore-crypto-api-dotnet, workflow
+# publish.yml and environment nuget, and save your nuget.org user name (not your
+# email) as the repository secret NUGET_USER.
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      DOTNET_NOLOGO: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+
+      - name: Check the release tag matches the project version
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/CoinLore.CryptoApi/CoinLore.CryptoApi.csproj)
+          if [ "${GITHUB_REF_NAME#v}" != "$version" ]; then
+            echo "Release tag $GITHUB_REF_NAME does not match project version $version"
+            exit 1
+          fi
+
+      - run: dotnet test
+      - run: dotnet pack src/CoinLore.CryptoApi -c Release -o artifacts
+
+      - name: Get a short-lived NuGet API key
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - run: dotnet nuget push "artifacts/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RootNamespace>CoinLore.CryptoApi</RootNamespace>
+
+    <PackageId>CoinLore.CryptoApi</PackageId>
+    <Version>1.0.0</Version>
+    <Title>CoinLore Crypto API</Title>
+    <Authors>CoinLore</Authors>
+    <Company>CoinLore</Company>
+    <Copyright>Copyright (c) 2019-2026 CoinLore</Copyright>
+    <Description>Free cryptocurrency API for C# and .NET. Live crypto prices, historical OHLCV, market data, technical analysis and forecasts. No API key required.</Description>
+    <PackageTags>crypto;cryptocurrency;crypto-api;cryptocurrency-api;free-crypto-api;bitcoin;ethereum;crypto-prices;market-data;ohlcv;technical-analysis;price-prediction;coinlore;csharp;dotnet</PackageTags>
+    <PackageProjectUrl>https://www.coinlore.com/cryptocurrency-data-api</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/coinlore/coinlore-crypto-api-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>https://github.com/coinlore/coinlore-crypto-api-dotnet/blob/main/CHANGELOG.md</PackageReleaseNotes>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="CoinLore.CryptoApi.Tests" />
+  </ItemGroup>
+
+</Project>

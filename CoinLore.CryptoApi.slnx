@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CoinLore.CryptoApi/CoinLore.CryptoApi.csproj" />
+  <Project Path="tests/CoinLore.CryptoApi.Tests/CoinLore.CryptoApi.Tests.csproj" />
+</Solution>
